@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSIOBMAX.IO - V85 LUXURY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+        body { background: #010409; font-family: 'Segoe UI', sans-serif; color: white; margin: 0; overflow-x: hidden; }
+        
+        /* Hiệu ứng nền sao trôi */
+        body::before {
+            content: ""; position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 2px);
+            background-size: 350px 350px, 200px 200px; animation: stars 25s linear infinite; opacity: 0.3;
+        }
+        @keyframes stars { from { background-position: 0 0; } to { background-position: 350px 350px; } }
+
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .glass { background: rgba(13, 17, 23, 0.9); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.08); }
+        
+        /* Căn chỉnh lại Form Đăng Nhập cho thẳng */
+        #auth-screen { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #010409; }
+        .auth-container { width: 90%; max-width: 360px; text-align: center; }
+
+        .popup { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 100; display: none; align-items: center; justify-content: center; }
+        .btn-click:active { transform: scale(0.96); transition: 0.1s; }
+        
+        /* Hiệu ứng nháy xanh cho số Online */
+        .online-dot { height: 6px; width: 6px; background-color: #22c55e; border-radius: 50%; display: inline-block; margin-right: 4px; animation: blink 1s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="notice-box" class="popup" style="display: flex;">
+        <div class="glass w-[85%] max-w-[320px] p-6 rounded-[2.5rem] text-center border-t-4 border-blue-500 shadow-2xl">
+            <h3 class="font-cyber text-blue-500 font-black mb-3 uppercase italic">SensiObMax Thông Báo</h3>
+            <div class="space-y-3 text-[11px] font-bold text-gray-300">
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                    <p class="text-white">GIỜ LÀM VIỆC:</p>
+                    <p class="text-blue-400 text-lg">06:00 - 12:00</p>
+                    <p class="text-blue-400 text-lg">14:00 - 22:00</p>
+                </div>
+                <div class="flex justify-center items-center gap-2 text-green-400 py-1">
+                    <span class="online-dot"></span> <span>2,145 người đang online</span>
+                </div>
+            </div>
+            <button onclick="closeNotice()" class="mt-5 w-full bg-blue-600 py-4 rounded-2xl font-black uppercase text-[10px] btn-click shadow-lg">Khám Phá Ngay</button>
+        </div>
+    </div>
+
+    <div id="auth-screen">
+        <div class="auth-container glass p-8 rounded-[2.5rem] border-t-4 border-blue-600 shadow-2xl">
+            <h2 id="auth-title" class="text-xl font-black text-blue-500 font-cyber italic mb-8 uppercase tracking-widest text-center">Sensi Login</h2>
+            <div class="space-y-5">
+                <input type="text" id="user" placeholder="Tên tài khoản..." class="w-full bg-slate-900/80 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 text-sm text-white text-center">
+                <input type="password" id="pass" placeholder="Mật khẩu bảo mật..." class="w-full bg-slate-900/80 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 text-sm text-white text-center">
+                <button onclick="doAuth()" id="auth-btn" class="w-full bg-blue-600 py-4 rounded-2xl font-black uppercase text-sm btn-click shadow-xl shadow-blue-900/20">Đăng Nhập</button>
+                <p onclick="toggleAuth()" id="auth-switch" class="text-[10px] text-gray-500 uppercase cursor-pointer italic hover:text-white transition-colors">Bạn chưa có tài khoản? Đăng ký</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <header class="p-4 flex items-center justify-between glass sticky top-0 z-50">
+            <button onclick="showMenu()" class="text-2xl btn-click">☰</button>
+            <h1 class="text-lg font-black italic text-blue-500 font-cyber uppercase">SensiObMax</h1>
+            <button onclick="showBank()" class="bg-blue-600 px-4 py-1.5 rounded-full text-[10px] font-black btn-click shadow-lg">NẠP TIỀN</button>
+        </header>
+
+        <main class="p-4 space-y-6 pb-20">
+            <div class="bg-blue-600/10 border border-blue-500/20 p-3 rounded-2xl text-center">
+                <p class="text-[10px] font-bold text-blue-400 uppercase italic">Admin: Nguyễn Quốc Huy — Uy Tín - Chất Lượng - An Toàn</p>
+            </div>
+
+            <section class="space-y-4">
+                <h2 class="text-center text-blue-500 font-black text-[10px] font-cyber tracking-[0.3em] uppercase italic">--- Sản phẩm VIP Premium ---</h2>
+                
+                <div class="grid gap-4">
+                    <div class="glass p-5 rounded-3xl border-r-4 border-blue-500 relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-white font-black text-sm uppercase italic">Fluorite iOS V1</h4>
+                                <p class="text-[10px] font-bold text-blue-400">Tuần: 100k - Tháng: 350k</p>
+                            </div>
+                            <button onclick="showBank()" class="bg-blue-600 px-6 py-2.5 rounded-xl text-[10px] font-black btn-click shadow-lg">MUA</button>
+                        </div>
+                        <div class="flex gap-4 text-[8px] font-bold text-gray-500 uppercase italic border-t border-white/5 pt-2">
+                            <span>🛒 Đã bán: 1,284</span>
+                            <span>📦 Kho: 10,420</span>
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 rounded-3xl border-r-4 border-yellow-500 relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-white font-black text-sm uppercase italic">Fluorite Android</h4>
+                                <p class="text-[10px] font-bold text-yellow-400">Tuần: 100k - Tháng: 300k</p>
+                            </div>
+                            <button onclick="showBank()" class="bg-yellow-600 px-6 py-2.5 rounded-xl text-[10px] font-black btn-click shadow-lg">MUA</button>
+                        </div>
+                        <div class="flex gap-4 text-[8px] font-bold text-gray-500 uppercase italic border-t border-white/5 pt-2">
+                            <span>🛒 Đã bán: 942</span>
+                            <span>📦 Kho: 12,150</span>
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 rounded-3xl border-r-4 border-blue-500 relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-white font-black text-sm uppercase italic text-blue-400">Aimlock iOS 2.5</h4>
+                                <p class="text-[10px] font-bold text-gray-400 italic">Giá: 200.000đ</p>
+                            </div>
+                            <button onclick="showBank()" class="bg-blue-600 px-6 py-2.5 rounded-xl text-[10px] font-black btn-click shadow-lg">MUA</button>
+                        </div>
+                        <div class="flex gap-4 text-[8px] font-bold text-gray-500 uppercase italic border-t border-white/5 pt-2">
+                            <span>🛒 Đã bán: 1,510</span>
+                            <span>📦 Kho: 9,800</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="bank-box" class="popup" onclick="hideAll()">
+        <div class="glass w-[92%] max-w-[380px] p-6 rounded-[2.5rem] text-center border-t-4 border-blue-500 shadow-2xl" onclick="event.stopPropagation()">
+            <h3 class="font-cyber text-blue-500 font-black mb-5 uppercase italic text-lg tracking-widest text-white">Quét Mã Thanh Toán</h3>
+            <div class="bg-white p-2 rounded-2xl inline-block mb-5 shadow-2xl">
+                <img src="https://api.vietqr.io/image/970422-0397208110-3796D5.jpg?accountName=NGUYEN%20QUOC%20HUY" class="w-56 h-56 rounded-xl border-4 border-white shadow-inner">
+            </div>
+            <div class="text-[11px] font-bold text-left bg-slate-900/90 p-5 rounded-2xl mb-5 space-y-1.5 border border-white/10">
+                <p class="text-gray-400">NGÂN HÀNG: <span class="text-blue-300 uppercase italic font-black">MB BANK</span></p>
+                <p class="text-gray-400">SỐ TÀI KHOẢN: <span class="text-blue-400 text-lg">0397208110</span></p>
+                <p class="text-gray-400">CHỦ TÀI KHOẢN: <span class="uppercase text-white">Nguyễn Quốc Huy</span></p>
+            </div>
+            <button onclick="hideAll()" class="w-full bg-blue-600 py-4 rounded-2xl font-black uppercase text-[10px] btn-click shadow-lg">Đã Chuyển Tiền</button>
+        </div>
+    </div>
+
+    <script>
+        let isRegister = false;
+        function closeNotice() { document.getElementById('notice-box').style.display = 'none'; }
+        function showBank() { document.getElementById('bank-box').style.display = 'flex'; }
+        function hideAll() { document.getElementById('bank-box').style.display = 'none'; }
+        
+        function toggleAuth() {
+            isRegister = !isRegister;
+            document.getElementById('auth-title').innerText = isRegister ? "Sensi Register" : "Sensi Login";
+            document.getElementById('auth-btn').innerText = isRegister ? "Đăng Ký Tài Khoản" : "Đăng Nhập";
+            document.getElementById('auth-switch').innerText = isRegister ? "Đã có tài khoản? Đăng nhập" : "Bạn chưa có tài khoản? Đăng ký";
+        }
+
+        function doAuth() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+            if(!u || !p) return alert("Vui lòng điền đủ thông tin!");
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('main-content').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+ 
